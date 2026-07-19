@@ -1,0 +1,19 @@
+services:
+
+  web:
+    build: .
+    container_name: practica7-web
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: practica7-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: practica
+    ports:
+      - "3306:3306"
